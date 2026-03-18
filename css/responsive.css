@@ -1,0 +1,52 @@
+/* ============================================================
+   RESPONSIVE — tablet (≤900px) and mobile (≤480px) breakpoints
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    /* Nav */
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: flex; }
+
+    /* General sections */
+    section { padding: 5rem 2rem; }
+
+    /* Hero */
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 9rem 2rem 4rem; }
+    .hero-right { display: none; }
+    .hero-stats { gap: 2rem; }
+
+    /* About */
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-card-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Services */
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+    /* CAC */
+    .cac-section { grid-template-columns: 1fr; padding: 4rem 2rem; }
+    .cac-right { display: none; }
+
+    /* Experience */
+    .exp-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    /* Contact */
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-left,
+    .contact-right { padding: 4rem 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+
+    /* Footer */
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+    .about-card-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.2rem; }
+    .hero-left { padding: 8rem 1.5rem 3rem; }
+}

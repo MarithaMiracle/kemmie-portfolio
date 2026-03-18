@@ -1,0 +1,261 @@
+/* ============================================================
+   HERO — two-column grid, left content, right credential cards
+   ============================================================ */
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* ── Left ──────────────────────────────────────────────────── */
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5rem 6rem 7rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.hero-tag::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--mid);
+    max-width: 480px;
+    margin-bottom: 3rem;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-top: 0.3rem;
+}
+
+
+/* ── Right panel ───────────────────────────────────────────── */
+
+.hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-right-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient( -45deg, transparent, transparent 40px, rgba(184, 146, 42, 0.04) 40px, rgba(184, 146, 42, 0.04) 41px);
+}
+
+
+/* ── Quote Panel ───────────────────────────────────────────── */
+
+.hero-quote-panel {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hq-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.hq-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: rgba(184, 146, 42, 0.15);
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.hq-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    line-height: 1.3;
+    color: var(--cream);
+    margin-bottom: 2rem;
+}
+
+.hq-line {
+    display: block;
+    overflow: hidden;
+}
+
+.hq-line-inner {
+    display: block;
+    transform: translateY(100%);
+    animation: slideUpLine 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.hq-line:nth-child(1) .hq-line-inner {
+    animation-delay: 0.3s;
+}
+
+.hq-line:nth-child(2) .hq-line-inner {
+    animation-delay: 0.4s;
+}
+
+.hq-line:nth-child(3) .hq-line-inner {
+    animation-delay: 0.5s;
+}
+
+.hq-line:nth-child(4) .hq-line-inner {
+    animation-delay: 0.6s;
+}
+
+@keyframes slideUpLine {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.hq-divider {
+    width: 50px;
+    height: 1px;
+    background: rgba(184, 146, 42, 0.4);
+    margin-bottom: 1.5rem;
+}
+
+.hq-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.hq-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+}
+
+.hero-name-overlay {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: rgba(184, 146, 42, 0.3);
+    text-transform: uppercase;
+    z-index: 3;
+}
+
+
+/* ── Ticker ────────────────────────────────────────────────── */
+
+.ticker {
+    background: var(--gold);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-inner {
+    display: inline-flex;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker-item {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 0 2.5rem;
+}
+
+.ticker-item::after {
+    content: '✦';
+    margin-left: 2.5rem;
+}
+
+@keyframes ticker {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
